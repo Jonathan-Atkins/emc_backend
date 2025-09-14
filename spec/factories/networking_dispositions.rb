@@ -1,14 +1,16 @@
+# spec/factories/networking_dispositions.rb
 FactoryBot.define do
   factory :networking_disposition do
-    user_id { "MyText" }
-    connection_name { "MyText" }
-    job_title { "MyText" }
-    company { "MyText" }
-    status { "MyText" }
-    created_at { "2025-09-13 19:17:08" }
-    updated_at { "2025-09-13 19:17:08" }
-    image_src { "MyText" }
-    profile_url { "MyText" }
-    is_favorited { false }
+    id { SecureRandom.uuid }
+    association :user
+    connection_name { Faker::Name.name }
+    job_title { Faker::Job.title }
+    company { Faker::Company.name }
+    status { %w[pending connected followup].sample }
+    image_src { Faker::Avatar.image }
+    profile_url { Faker::Internet.url }
+    is_favorited { [true, false].sample }
+    created_at { Time.current }
+    updated_at { Time.current }
   end
 end

@@ -1,15 +1,17 @@
+# spec/factories/accounts.rb
 FactoryBot.define do
   factory :account do
-    user_id { "MyText" }
-    type { "MyText" }
-    provider { "MyText" }
-    provider_account_id { "MyText" }
-    refresh_token { "MyText" }
-    access_token { "MyText" }
-    expires_at { 1 }
-    token_type { "MyText" }
-    scope { "MyText" }
-    id_token { "MyText" }
-    session_state { "MyText" }
+    id { SecureRandom.uuid }
+    association :user
+    type { "basic" }
+    provider { "google" }
+    provider_account_id { Faker::Alphanumeric.alpha(number: 10) }
+    refresh_token { SecureRandom.hex(16) }
+    access_token { SecureRandom.hex(16) }
+    expires_at { Time.now.to_i + 3600 }
+    token_type { "Bearer" }
+    scope { "read write" }
+    id_token { SecureRandom.hex(16) }
+    session_state { "active" }
   end
 end
