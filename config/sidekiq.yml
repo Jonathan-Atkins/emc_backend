@@ -1,0 +1,7 @@
+:concurrency: 5 # number of worker threads
+:queues:
+  - default
+:cron:
+  nightly_cleanup:
+    cron: '0 3 * * *' # every day at 03:00
+    class: 'NightlyCleanupWorker' # worker to run

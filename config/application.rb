@@ -44,5 +44,6 @@ module EmcBackend
     config.action_mailer.delivery_method = :smtp
     config.action_mailer.perform_deliveries = true
     config.action_mailer.raise_delivery_errors = true
+    config.active_job.queue_adapter = :sidekiq      # tell Rails to use Sidekiq for jobs
   end
 end

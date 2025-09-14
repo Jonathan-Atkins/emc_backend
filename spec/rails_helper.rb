@@ -5,6 +5,10 @@ require 'webmock/rspec'
 require 'vcr'
 # This file is copied to spec/ when you run 'rails generate rspec:install'
 require 'spec_helper'
+
+require "sidekiq/testing" # enable testing mode
+Sidekiq::Testing.fake!    # jobs pushed to arrays instead of Redis
+
 ENV['RAILS_ENV'] ||= 'test'
 require_relative '../config/environment'
 # Prevent database truncation if the environment is production
@@ -76,6 +80,7 @@ RSpec.configure do |config|
   # arbitrary gems may also be filtered via:
   # config.filter_gems_from_backtrace("gem name")
   config.include FactoryBot::Syntax::Methods
+  # Sidekiq::Testing.inline!  # uncomment if you want jobs to run immediately in specs
 end
 
 Shoulda::Matchers.configure do |config|

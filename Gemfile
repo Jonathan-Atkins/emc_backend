@@ -10,13 +10,14 @@ gem "jbuilder"
 gem "faraday"
 gem "fast_jsonapi"
 gem "jsonapi-serializer"
-gem "openai" # This is the official Ruby SDK for OpenAI's API
+gem "openai"            # This is the official Ruby SDK for OpenAI's API
 gem "rack-cors"
 gem "bootsnap", require: false
 
 # Email Gems:
-gem "redis"
-gem "sidekiq"
+gem "sidekiq"          # background job processor
+gem "sidekiq-cron"     # cron-style scheduling on Redis
+gem "redis", "~> 5.0"  # Redis client used by Sidekiq
 
 group :development, :test do
   gem "brakeman", "~> 7.1"
@@ -24,7 +25,7 @@ group :development, :test do
   gem "factory_bot_rails"
   gem "faker"
   gem "launchy"
-  gem "letter_opener" # Email gems
+  gem "letter_opener" # Email gem
   gem "orderly"
   gem "pry"
   gem "rspec-rails"
