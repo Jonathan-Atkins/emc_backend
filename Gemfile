@@ -14,6 +14,10 @@ gem 'openai' # This is the official Ruby SDK for OpenAI's API
 gem "rack-cors"
 gem "bootsnap", require: false
 
+# Email Gems:
+gem 'redis'
+gem 'sidekiq'
+
 group :development, :test do
   gem 'capybara'
   gem 'factory_bot_rails'
@@ -30,5 +34,10 @@ group :development, :test do
 end
 
 group :development do
+  gem 'letter_opener' # Email gems
   gem "web-console", require: false
 end
+
+
+
+
