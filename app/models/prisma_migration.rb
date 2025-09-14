@@ -1,0 +1,2 @@
+class PrismaMigration < ApplicationRecord
+end

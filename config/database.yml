@@ -1,0 +1,22 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: emc_backend_development
+  # For local PostgreSQL (default)
+  # Uncomment below to use Neon for development:
+  # url: <%= Rails.application.credentials.dig(:development, :database_url) %>
+
+test:
+  <<: *default
+  database: emc_backend_test
+
+production:
+  <<: *default
+  url: <%= Rails.application.credentials.dig(:production, :database_url) %>
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  ssl: true
+  sslmode: require

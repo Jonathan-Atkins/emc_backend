@@ -1,0 +1,2 @@
+class NetworkingDisposition < ApplicationRecord
+end

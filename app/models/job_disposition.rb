@@ -1,0 +1,2 @@
+class JobDisposition < ApplicationRecord
+end

@@ -1,0 +1,2 @@
+class ImportedJob < ApplicationRecord
+end
