@@ -19,10 +19,12 @@ gem "redis"
 gem "sidekiq"
 
 group :development, :test do
+  gem "brakeman", "~> 6.1"
   gem "capybara"
   gem "factory_bot_rails"
   gem "faker"
   gem "launchy"
+  gem "letter_opener" # Email gems
   gem "orderly"
   gem "pry"
   gem "rspec-rails"
@@ -35,6 +37,5 @@ group :development, :test do
 end
 
 group :development do
-  gem "letter_opener" # Email gems
   gem "web-console", require: false
 end
