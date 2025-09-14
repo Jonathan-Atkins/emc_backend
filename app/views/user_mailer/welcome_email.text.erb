@@ -1,0 +1,36 @@
+Welcome <%= @user.preferred_name || @user.first_name %> 👋
+
+We're thrilled to have you join Engineer My Career. Your account has been successfully created and you're all set to get started.
+
+------------------------------------------------------------
+Your Account Details
+------------------------------------------------------------
+Username: <%= @user.username %>
+Email: <%= @user.email %>
+<% if @user.job_titles.any? %>
+Role<%= 's' if @user.job_titles.length > 1 %>: <%= @user.job_titles.join(', ') %>
+<% end %>
+
+Get started here: <%= @url %>
+
+<% unless @user.has_completed_onboarding %>
+⚡ Quick Tip:
+Complete your profile setup to unlock all features and get personalized recommendations.
+<% end %>
+
+------------------------------------------------------------
+What's Next? 🚀
+------------------------------------------------------------
+📊 Explore Dashboard  
+Get insights and analytics at your fingertips.
+
+🎯 Set Your Goals  
+Define objectives and track your progress.
+
+👥 Connect with Others  
+Join our community of professionals.
+
+------------------------------------------------------------
+Need help? Contact Support: support@engineermycareer.com
+© 2025 Engineer My Career. All rights reserved.
+Unsubscribe | Privacy Policy | Terms of Service
