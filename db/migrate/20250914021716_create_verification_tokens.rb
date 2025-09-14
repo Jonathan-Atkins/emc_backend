@@ -6,7 +6,7 @@ class CreateVerificationTokens < ActiveRecord::Migration[7.1]
       t.datetime :expires
     end
 
-    add_index :verification_tokens, [:identifier, :token],
+    add_index :verification_tokens, [ :identifier, :token ],
               unique: true,
               name: "index_verification_tokens_on_identifier_and_token"
   end

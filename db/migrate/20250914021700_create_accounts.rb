@@ -16,6 +16,6 @@ class CreateAccounts < ActiveRecord::Migration[7.1]
       t.timestamps
     end
 
-    add_index :accounts, [:provider, :provider_account_id], name: "index_accounts_on_provider_and_provider_account_id"
+    add_index :accounts, [ :provider, :provider_account_id ], name: "index_accounts_on_provider_and_provider_account_id"
   end
 end

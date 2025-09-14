@@ -8,25 +8,25 @@ Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
       # Users
-      resources :users, only: [:index, :show, :create, :update, :destroy]
+      resources :users, only: [ :index, :show, :create, :update, :destroy ]
       # Accounts
-      resources :accounts, only: [:index, :show, :create, :update, :destroy]
+      resources :accounts, only: [ :index, :show, :create, :update, :destroy ]
       # Blogs
-      resources :blogs, only: [:index, :show, :create, :update, :destroy]
+      resources :blogs, only: [ :index, :show, :create, :update, :destroy ]
       # Imported Jobs
-      resources :imported_jobs, only: [:index, :show, :create]
+      resources :imported_jobs, only: [ :index, :show, :create ]
       # Job Dispositions
-      resources :job_dispositions, only: [:index, :show, :create, :update, :destroy]
+      resources :job_dispositions, only: [ :index, :show, :create, :update, :destroy ]
       # Networking Dispositions
-      resources :networking_dispositions, only: [:index, :show, :create, :update, :destroy]
+      resources :networking_dispositions, only: [ :index, :show, :create, :update, :destroy ]
       # Resume Dispositions
-      resources :resume_dispositions, only: [:index, :show, :create, :update, :destroy]
+      resources :resume_dispositions, only: [ :index, :show, :create, :update, :destroy ]
       # Resume Uploads
-      resources :resume_uploads, only: [:index, :show, :create, :destroy]
+      resources :resume_uploads, only: [ :index, :show, :create, :destroy ]
       # Sessions
-      resources :sessions, only: [:create, :destroy]
+      resources :sessions, only: [ :create, :destroy ]
       # Verification Tokens
-      resources :verification_tokens, only: [:create]
+      resources :verification_tokens, only: [ :create ]
     end
   end
 end

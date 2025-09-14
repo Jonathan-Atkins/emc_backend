@@ -9,7 +9,7 @@ FactoryBot.define do
     status { %w[pending connected followup].sample }
     image_src { Faker::Avatar.image }
     profile_url { Faker::Internet.url }
-    is_favorited { [true, false].sample }
+    is_favorited { [ true, false ].sample }
     created_at { Time.current }
     updated_at { Time.current }
   end

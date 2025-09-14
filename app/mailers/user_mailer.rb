@@ -2,10 +2,10 @@
 class UserMailer < ApplicationMailer
   def welcome_email(user)
     @user = user
-    @url = 'https://engineermycareer.com/login'
+    @url = "https://engineermycareer.com/login"
     mail(
       to: @user.email,
-      subject: 'Welcome to Our App!'
+      subject: "Welcome to Our App!"
     )
   end
 
@@ -15,7 +15,7 @@ class UserMailer < ApplicationMailer
     @url = "https://engineermycareer.com/password_reset/#{@token}"
     mail(
       to: @user.email,
-      subject: 'Password Reset Instructions'
+      subject: "Password Reset Instructions"
     )
   end
 
