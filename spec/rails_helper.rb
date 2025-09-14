@@ -80,7 +80,6 @@ RSpec.configure do |config|
   # arbitrary gems may also be filtered via:
   # config.filter_gems_from_backtrace("gem name")
   config.include FactoryBot::Syntax::Methods
-  Sidekiq::Testing.fake!  # jobs get stored in arrays instead of hitting Redis
   # Sidekiq::Testing.inline!  # uncomment if you want jobs to run immediately in specs
 end
 
