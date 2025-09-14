@@ -381,7 +381,7 @@ PLATFORMS
 
 DEPENDENCIES
   bootsnap
-  brakeman (~> 6.1)
+  brakeman
   capybara
   factory_bot_rails
   faker

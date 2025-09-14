@@ -19,7 +19,7 @@ gem "redis"
 gem "sidekiq"
 
 group :development, :test do
-  gem "brakeman", "~> 6.1"
+  gem "brakeman"
   gem "capybara"
   gem "factory_bot_rails"
   gem "faker"
