@@ -2,14 +2,14 @@
 class ClickbotWorker
   include Sidekiq::Worker                               # makes this class a Sidekiq worker
 
-  sidekiq_options queue: 'critical', retry: 2           # jobs go to "critical" queue, retry twice if they fail
+  sidekiq_options queue: "critical", retry: 2           # jobs go to "critical" queue, retry twice if they fail
 
   # Paths and constants used by the worker
   CLICKBOT_PROJECT_DIR = File.expand_path("~/darkwing_duck/emc/click-bot")  # adjust to your path
-  SCRIPT_NAME = 'open_linked.scd'                            # script to run with osascript
-  DESKTOP_PATH = File.expand_path('~/Desktop')                 # location where CSV appears
-  OUTPUT_FILENAME = 'job_ids.csv'                            # name of the CSV file
-  ARCHIVE_DIR = Rails.root.join('tmp', 'clickbot_archives')   # archive old CSVs here
+  SCRIPT_NAME = "open_linked.scd"                            # script to run with osascript
+  DESKTOP_PATH = File.expand_path("~/Desktop")                 # location where CSV appears
+  OUTPUT_FILENAME = "job_ids.csv"                            # name of the CSV file
+  ARCHIVE_DIR = Rails.root.join("tmp", "clickbot_archives")   # archive old CSVs here
 
   def perform
     Rails.logger.info "[ClickbotWorker] Starting daily clickbot job at #{Time.current}"
@@ -79,7 +79,7 @@ class ClickbotWorker
     processed_data = []
 
     CSV.foreach(csv_path, headers: true) do |row|
-      company_name = row['company']&.strip
+      company_name = row["company"]&.strip
 
       # Skip if the company is in blacklist
       if Blacklist.exists?(name: company_name)
@@ -89,16 +89,16 @@ class ClickbotWorker
 
       # Build a normalized record
       processed_record = {
-        job_id: row['job_id']&.strip,
+        job_id: row["job_id"]&.strip,
         company: company_name,
-        position: row['position']&.strip,
-        location: row['location']&.strip,
-        date_applied: parse_date(row['date_applied']),
-        status: row['status']&.downcase&.strip || 'pending',
-        url: row['url']&.strip,
-        salary: parse_salary(row['salary']),
+        position: row["position"]&.strip,
+        location: row["location"]&.strip,
+        date_applied: parse_date(row["date_applied"]),
+        status: row["status"]&.downcase&.strip || "pending",
+        url: row["url"]&.strip,
+        salary: parse_salary(row["salary"]),
         metadata: {
-          source: 'clickbot',
+          source: "clickbot",
           imported_at: Time.current,
           raw_data: row.to_h
         }
@@ -197,8 +197,8 @@ class ClickbotWorker
         result = JobApplication.upsert_all(
           jobs_data,
           unique_by: :job_id,
-          update_only: [:company, :position, :location, :status, :url, :salary, :metadata, :updated_at],
-          returning: [:id]
+          update_only: [ :company, :position, :location, :status, :url, :salary, :metadata, :updated_at ],
+          returning: [ :id ]
         )
 
         success_count += result.rows.length
@@ -215,7 +215,7 @@ class ClickbotWorker
 
   # --- Archive CSVs and cleanup ---
   def archive_and_cleanup(csv_path)
-    timestamp = Time.current.strftime('%Y%m%d_%H%M%S')
+    timestamp = Time.current.strftime("%Y%m%d_%H%M%S")
     archive_filename = "job_ids_#{timestamp}.csv"
     archive_path = File.join(ARCHIVE_DIR, archive_filename)
 
@@ -276,8 +276,8 @@ class ClickbotWorker
 
   def parse_salary(salary_string)
     return nil if salary_string.blank?
-    salary_string.gsub(/[$,kK]/, '').to_f *
-      (salary_string.downcase.include?('k') ? 1000 : 1)
+    salary_string.gsub(/[$,kK]/, "").to_f *
+      (salary_string.downcase.include?("k") ? 1000 : 1)
   rescue
     nil
   end

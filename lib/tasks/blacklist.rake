@@ -1,5 +1,5 @@
 # The blacklist:import rake task reads a CSV of company names (default: ~/Desktop/blacklist_companies.csv)
-# and inserts them into the blacklisted_companies table. It normalizes headers, skips duplicates, 
+# and inserts them into the blacklisted_companies table. It normalizes headers, skips duplicates,
 # and saves optional notes if present. Run with:
 # bin/rails blacklist:import           # use default CSV
 # bin/rails blacklist:import CSV=~/Desktop/blacklist.csv   # custom CSV
