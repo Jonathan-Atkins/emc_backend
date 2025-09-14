@@ -5,3 +5,33 @@
   nightly_cleanup:
     cron: '0 3 * * *' # every day at 03:00
     class: 'NightlyCleanupWorker' # worker to run
+  clickbot_nightly:
+    cron: "0 0 * * *"          # midnight
+    class: "ClickbotWorker"
+
+
+
+# config/sidekiq.yml
+:concurrency: 5
+:max_retries: 3
+:queues:
+  - critical
+  - default
+  - low
+  - mailers
+
+development:
+  :concurrency: 2
+
+production:
+  :concurrency: 10
+
+# Job specific settings
+:retry_options:
+  max_retries: 5
+  retry_in: 
+    - 5    # seconds
+    - 30   # seconds
+    - 120  # seconds
+    - 600  # seconds
+    - 3600 # seconds

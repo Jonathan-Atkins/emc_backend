@@ -105,6 +105,7 @@ GEM
     cronex (0.15.0)
       tzinfo
       unicode (>= 0.4.4.5)
+    csv (3.2.8)
     date (3.4.1)
     diff-lcs (1.6.2)
     docile (1.4.1)
@@ -398,6 +399,7 @@ DEPENDENCIES
   bootsnap
   brakeman (~> 7.1)
   capybara
+  csv
   factory_bot_rails
   faker
   faraday
