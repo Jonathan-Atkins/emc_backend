@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_09_14_021718) do
+ActiveRecord::Schema[7.2].define(version: 2025_09_14_161453) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -39,6 +39,14 @@ ActiveRecord::Schema[7.2].define(version: 2025_09_14_021718) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["provider", "provider_account_id"], name: "index_accounts_on_provider_and_provider_account_id"
+  end
+
+  create_table "blacklisted_companies", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "note"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "lower((name)::text)", name: "index_blacklisted_companies_on_lower_name", unique: true
   end
 
   create_table "blogs", id: :serial, force: :cascade do |t|

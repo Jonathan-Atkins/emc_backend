@@ -1,257 +1,474 @@
 # EMC Backend
 
-![schema](./x-images/schema.png)
+<img src="./x-images/schema.png" alt="schema" style="width:60%;">
 
-## ✅ Rails & Neon Database Setup
+A Rails API backend built with a **Neon-hosted PostgreSQL database**, **Action Mailer**, and **Sidekiq background jobs**.  
 
-### Database Configuration
-
-- [x] Connected Rails PostgreSQL app to Neon DB
-- [x] Configured `database.yml` for Neon connection
-- [x] Set up SSL requirements (`sslmode=require`)
-- [x] Implemented Rails credentials for secure database passwords
-- [x] Created connection testing methods
-- [x] Set up both development and production environments
-
-### Credentials Management
-
-- [x] Configured `EDITOR="code --wait" rails credentials:edit`
-- [x] Added Neon database URLs to encrypted credentials
-- [x] Set up environment-specific credentials structure
-
-## ✅ Action Mailer Implementation
-
-### Mailer Infrastructure
-
-- [x] Set up Action Mailer for Rails API-only app
-- [x] Generated `UserMailer` with multiple email types:
-  - Welcome email
-  - Password reset
-  - Order confirmation
-  - Account verification
-  - Onboarding reminder
-
-### Email Configuration
-
-- [x] Configured SMTP settings for development (Gmail)
-- [x] Configured SMTP settings for production (SendGrid/Mailgun)
-- [x] Added email credentials to Rails credentials file
-- [x] Set up email delivery methods
-
-### Templates & Views
-
-- [x] Created mailer directory structure
-- [x] Built HTML email templates
-- [x] Built text email templates
-- [x] Created beautiful, modern welcome email with:
-  - Gradient headers
-  - User info cards
-  - Feature cards
-  - Mobile responsive design
-  - Dark mode support
-
-## ✅ Testing & Preview Setup
-
-### FactoryBot & Faker
-
-- [x] Installed and configured FactoryBot Rails
-- [x] Added Faker gem for dynamic test data
-- [x] Created comprehensive User factory with:
-  - UUID text IDs support
-  - All user attributes (first_name, last_name, preferred_name, etc.)
-  - Multiple traits (onboarded, with_reset_token, minimal, etc.)
-  - Dynamic Faker data generation
-  - Logical consistency checks
-
-### Mailer Previews
-
-- [x] Fixed "undefined method" errors
-- [x] Set up `UserMailerPreview` class
-- [x] Created preview methods for all email types
-- [x] Configured preview URLs (`/rails/mailers`)
-- [x] Added OpenStruct support for test data
-
-## ✅ User Model Enhancements
-
-### Schema Understanding
-
-- [x] Worked with custom User schema:
-  - Text-based UUID primary keys
-  - Separate first_name/last_name/preferred_name fields
-  - JSON onboarding_data
-  - Array job_titles field
-
-### Helper Methods
-
-- [x] Added display name methods (`name`, `full_name`, `display_name`)
-- [x] Added virtual attributes for password reset tokens
-- [x] Added virtual attributes for verification tokens
-
-## ✅ Development Tools
-
-### Terminal Commands Provided
-
-- [x] Complete list of generation commands
-- [x] Directory creation commands
-- [x] Template file creation commands
-- [x] Bundle and gem installation commands
-- [x] Database migration commands
-- [x] Testing commands
-
-### Email Testing Tools
-
-- [x] Letter Opener setup for development
-- [x] Mailcatcher configuration option
-- [x] Rails console testing methods
-- [x] Sidekiq background job configuration
-
-## ✅ Architecture Decisions
-
-### Best Practices Implemented
-
-- [x] Email templates stay in backend (not frontend)
-- [x] Secure credential management
-- [x] Background job processing with Sidekiq
-- [x] Proper separation of concerns
-- [x] Mobile-responsive email design
-- [x] Cross-client email compatibility
-
-### API Integration
-
-- [x] Created API controllers for triggering emails
-- [x] Set up proper JSON responses
-- [x] Error handling for email delivery
-- [x] Frontend URL configuration for email links
-
-## 📋 Key Files Created/Modified
-
-1. `config/database.yml` - Neon DB configuration
-2. `config/credentials.yml.enc` - Encrypted credentials
-3. `app/mailers/user_mailer.rb` - Main mailer class
-4. `app/views/user_mailer/*.html.erb` - HTML templates
-5. `app/views/user_mailer/*.text.erb` - Text templates
-6. `test/factories/users.rb` - User factory with Faker
-7. `test/mailers/previews/user_mailer_preview.rb` - Email previews
-8. `app/controllers/api/v1/*_controller.rb` - API endpoints
-
-## 🎯 End Result
-
-A fully functional Rails API with:
-
-- ✅ Secure Neon database connection
-- ✅ Professional email system
-- ✅ Beautiful, responsive email templates
-- ✅ Dynamic test data generation
-- ✅ Email preview system
-- ✅ Background job processing
-- ✅ Complete testing infrastructure
+This project provides a secure, production-ready infrastructure for handling user accounts, email workflows, and background job processing.
 
 ---
 
-## ✅ Specs & Models
+## 🚀 Features
 
-- Fixed failing RSpec matchers (indexes, with_name, db_column types).
-- Cleaned up `user_spec.rb` (fixed missing braces in `have_many` lines).
-- Cleaned up `account_spec.rb` index tests.
-- Added/adjusted `User` model associations (`has_many ... foreign_key 'user_id'`).
-- Discussed factories with Faker for all models.
-- Created seeds for `User` and `Order`.
+- **Database**
+  - Neon PostgreSQL integration with SSL
+  - Secure Rails credentials management
+  - UUID primary keys and custom schema support
+- **Email System**
+  - Action Mailer setup with multiple templates
+  - Welcome, password reset, order confirmation, verification, onboarding emails
+  - HTML + text templates with responsive and dark mode support
+- **Background Jobs**
+  - Sidekiq integration with Redis
+  - Automatic welcome email on user creation
+  - Cron job scheduling for recurring workers
+  - Sidekiq Web UI with Basic Auth
+- **Testing**
+  - RSpec with FactoryBot and Faker
+  - Mailer previews at `/rails/mailers`
+  - Background job specs using `rspec-sidekiq`
+- **Security & CI**
+  - Encrypted credentials
+  - GitHub Actions workflow with Brakeman, RuboCop, and RSpec
+- **Utilities**
+  - CSV import system for blacklisted companies
+  - Development tools: Letter Opener, Mailcatcher
 
+---
 
-## ✅ CI / Linting / Security
+## 🧑‍💻 Developer Onboarding
 
-- RuboCop failures → explained exit code `2`, showed auto-correct options (`-A` vs `-a`).
-- Updated GitHub Actions workflow:
-  - **Brakeman** (security scan).
-  - **RuboCop** (lint).
-  - **RSpec** (with Postgres service + db:prepare).
-- Explained how to update Brakeman (to latest version 7.1.0).
+Follow these steps if you’re new to the project:
 
-## ✅ Background Jobs (Sidekiq)
+1. **Clone the repository**
 
-- Installed and configured **Sidekiq** with Redis via Rails credentials.
-- Set `config.active_job.queue_adapter = :sidekiq`.
-- Added `config/initializers/sidekiq.rb`.
-- Built **WelcomeEmailWorker** and **WelcomeEmailJob**.
-- Hooked into `User` model with `after_commit on: :create` to enqueue welcome email.
-- Added optional `welcome_emailed_at` column for idempotency.
-- Discussed Sidekiq queue config (`config/sidekiq.yml` with concurrency/queues).
-- Covered retries, dead jobs, and monitoring.
+    ```bash
+    git clone git@github.com:A-Tribe-Called-Success/emc_backend.git
+    cd emc-backend
+    ```
 
-## ✅ Sidekiq Web UI
+1. **Install dependencies** (native or via Docker)
 
-- Mounted `Sidekiq::Web` in `routes.rb`.
-- Added Basic Auth using Rails credentials (`sidekiq:web_user`, `sidekiq:web_password`).
-- Solved **CSRF/session issue** in API-only mode:
-  - **Best practice** → mount Sidekiq Web with its own cookie session (Option A).
-- Confirmed login prompt in browser comes from those credentials.
+    -	Native:
 
-### Accessing the UI
+      ```sh
+      bundle install
+      ```
 
-- Start Sidekiq in one terminal:
+    -	Docker (recommended):
+
+    ```sh
+    make up
+    ```
+
+1. **Set up credentials**
+
+    ```sh
+    EDITOR="code --wait" bin/rails credentials:edit
+    ```
+
+   - Add Neon DB credentials
+   - Add Redis URL
+   - Add SMTP credentials (for email delivery)
+   - Add Sidekiq web UI login values (sidekiq:web_user, sidekiq:web_password)
+      - Copy + paste the below, and replace the values with your own credentials:
   
-  ```bash
-  bundle exec sidekiq -C config/sidekiq.yml
-  ```
-  
-- Start Rails server in another terminal:
-  
-  ```bash
-  bin/rails server
-  ```
+        ```sh
+        # +++++++++++++++++++++++++++
+        # CHATGPT
+        # +++++++++++++++++++++++++++
+        openai:
+          api_key: your-api-key
+        # +++++++++++++++++++++++++++
+        # NEON DB
+        # +++++++++++++++++++++++++++
+        neon:
+          database: neondb
+          username: db-username
+          password: db-password
+          host: db-host
+          port: db-port
+        # development:
+        #   database_url: your-db-url-dev
+        production:
+          database_url: your-db-url
+        # +++++++++++++++++++++++++++
+        # MAILER
+        # +++++++++++++++++++++++++++
+        gmail:
+          username: your-email@gmail.com # Gmail account used for sending mail
+          app_password: your-app-specific-password # App-specific password (generated in Google account security settings)
+        sendgrid:
+          api_key: your-sendgrid-api-key # API key from SendGrid, used instead of a password for SMTP or API auth
 
-- Visit [http://localhost:3000/sidekiq](http://localhost:3000/sidekiq) in your browser.
-- Log in using credentials stored in `config/credentials.yml.enc` under `sidekiq:web_user` and `sidekiq:web_password`.
+        redis:
+          url: redis://localhost:6379/1 # Redis URL for Sidekiq and cache
+        sidekiq:
+          web_user: example-user-name # basic auth user for the web UI
+          web_password: example-secret # basic auth password for the web UI
+        ```
 
-## ✅ Testing Jobs
+1. **Prepare the database**
 
-- Clarified `sidekiq-testing` gem is deprecated.
-- Recommended `rspec-sidekiq` + built-in `Sidekiq::Testing`.
-- Example specs: `expect { create(:user) }.to change(WelcomeEmailWorker.jobs, :size).by(1)`.
-- Mentioned ActiveJob testing if using `perform_later`.
+    ```sh
+    rails db:{drop,create,migrate,seed}
+    ```
 
-## 🚀 How to Create a Job
+1. **Run the app**
+   - Native:
+
+    ```sh
+    bin/rails server
+    bundle exec sidekiq -C config/sidekiq.yml
+    ```
+
+   - Docker:
+
+    ```sh
+    make up
+    ```
+
+1. **Verify everything works**
+
+   - [Visit API](http://localhost:3000)
+   - [Email previews](http://localhost:3000/rails/mailers)
+   - [Sidekiq UI](http://localhost:3000/sidekiq)
+
+---
+
+## 📦 Installation
+
+### Prerequisites
+
+- Ruby 3.2+
+- Rails 7+
+- PostgreSQL (Neon or local)
+- Redis (for Sidekiq)
+- Node.js + Yarn (if using Rails assets)
+
+### Setup (Native)
+
+```sh
+# Clone the repo
+git clone https://github.com/your-org/emc-backend.git
+cd emc-backend
+
+# Install dependencies
+bundle install
+
+# Set up DB
+bin/rails db:create db:migrate
+
+# Set up credentials
+EDITOR="code --wait" bin/rails credentials:edit
+
+# Start services
+bin/rails server
+bundle exec sidekiq -C config/sidekiq.yml
+```
+
+---
+
+## 🐳 Quick Start with Docker Compose (Optional)
+
+Docker Compose provides a complete development environment without installing Ruby, PostgreSQL, or Redis on your machine. One command sets up everything.
+
+### Docker Prerequisites
+
+You only need:
+- **Docker Desktop** installed ([Download here](https://www.docker.com/products/docker-desktop))
+- This repository cloned to your machine
+
+#### 1. Navigate to the Project
+
+```bash
+git clone https://github.com/your-org/emc-backend.git
+cd emc-backend
+```
+
+#### 2. Create the Docker Compose File
+
+Create a file named `docker-compose.yml` in the project root with this content:
+
+```yaml
+version: "3.9"
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: emc_backend_development
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  web:
+    build: .
+    command: bash -c "bin/rails db:prepare && bin/rails server -b 0.0.0.0 -p 3000"
+    volumes:
+      - .:/app
+      - bundle_cache:/bundle
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+      - redis
+    environment:
+      DATABASE_HOST: db
+      REDIS_URL: redis://redis:6379/0
+      RAILS_ENV: development
+
+  sidekiq:
+    build: .
+    command: bundle exec sidekiq -C config/sidekiq.yml
+    volumes:
+      - .:/app
+      - bundle_cache:/bundle
+    depends_on:
+      - db
+      - redis
+    environment:
+      DATABASE_HOST: db
+      REDIS_URL: redis://redis:6379/0
+      RAILS_ENV: development
+
+volumes:
+  postgres_data:
+  redis_data:
+  bundle_cache:
+```
+
+#### 3. Create a Dockerfile
+
+Create a file named `Dockerfile` in the project root:
+
+```dockerfile
+FROM ruby:3.2
+
+# Install dependencies
+RUN apt-get update -qq && apt-get install -y \
+    nodejs \
+    postgresql-client \
+    build-essential \
+    libpq-dev
+
+# Set working directory
+WORKDIR /app
+
+# Install gems
+COPY Gemfile Gemfile.lock ./
+RUN bundle install
+
+# Copy application code
+COPY . .
+
+# Expose port
+EXPOSE 3000
+
+# Start server
+CMD ["rails", "server", "-b", "0.0.0.0"]
+```
+
+#### 4. Update Database Configuration
+
+Edit `config/database.yml` to use Docker's database:
+
+```yaml
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  host: <%= ENV['DATABASE_HOST'] || 'localhost' %>
+  username: postgres
+  password: postgres
+
+development:
+  <<: *default
+  database: emc_backend_development
+
+test:
+  <<: *default
+  database: emc_backend_test
+```
+
+#### 5. Start Everything
+
+```bash
+# Build and start all services (first time)
+docker-compose up --build
+
+# You'll see logs from all services
+# Wait until you see: "Listening on http://0.0.0.0:3000"
+```
+
+#### 6. Verify Everything Works
+
+Open these URLs in your browser:
+
+| Service | URL | What You Should See |
+|---------|-----|---------------------|
+| **Rails API** | http://localhost:3000 | Rails welcome page or API response |
+| **Email Previews** | http://localhost:3000/rails/mailers | List of email templates |
+| **Sidekiq Dashboard** | http://localhost:3000/sidekiq | Background job dashboard |
+
+#### What Docker Compose Does For You
+
+When you run `docker-compose up`, it automatically:
+
+1. **Downloads and starts PostgreSQL** - No need to install PostgreSQL
+2. **Downloads and starts Redis** - No need to install Redis  
+3. **Builds your Rails app** - Installs all gems and dependencies
+4. **Creates the database** - Runs migrations automatically
+5. **Starts the Rails server** - Available at localhost:3000
+6. **Starts Sidekiq** - Processes background jobs
+7. **Networks everything** - Services can talk to each other
+8. **Syncs your code** - Changes you make locally appear instantly
+
+All of this happens with just one command, and you don't need Ruby, Rails, PostgreSQL, or Redis installed on your computer!
+
+---
+
+## 📧 Email Setup
+
+- Development:
+   - Uses Gmail SMTP (config in `config/environments/development.rb`)
+   - Preview emails at http://localhost:3000/rails/mailers
+
+- Production:
+  - Uses SendGrid/Mailgun (config in `config/environments/production.rb`)
+  - Add credentials to `config/credentials.yml.enc`
+
+---
+
+## 🗄 Blacklist Import
+
+Blacklist company names are stored in the blacklisted_companies table.
+
+Run the import rake task: `bin/rails blacklist:import`
+
+- Default path: `~/Desktop/blacklist_companies.csv`
+- Handles BOM, whitespace, and casing
+- Skips duplicates automatically
+
+---
+
+## 🔄 Background Jobs
 
 ### Example Worker
 
-```ruby
-# app/workers/welcome_email_worker.rb
-class WelcomeEmailWorker
-  include Sidekiq::Worker
-  sidekiq_options queue: :default, retry: 5
+  ```ruby
+  class EmailWorker
+    include Sidekiq::Worker
 
-  def perform(user_id)
-    user = User.find_by(id: user_id)
-    return unless user&.email.present?
-
-    UserMailer.welcome_email(user).deliver_now
+    def perform(user_id)
+      user = User.find_by(id: user_id)
+      return unless user&.email.present?
+      UserMailer.welcome_email(user).deliver_now
+    end
   end
-end
+  ```
+
+### Start Workers
+
+```sh
+bundle exec sidekiq -C config/sidekiq.yml
 ```
 
-### Trigger Job on User Creation
+### Sidekiq Web UI
 
-```ruby
-# app/models/user.rb
-class User < ApplicationRecord
-  after_commit :enqueue_welcome_email, on: :create
-
-  private
-
-  def enqueue_welcome_email
-    WelcomeEmailWorker.perform_async(id)
-  end
-end
-```
-
-### Enqueue Manually
-
-```ruby
-WelcomeEmailWorker.perform_async(user.id)
-WelcomeEmailWorker.perform_in(10.minutes, user.id) # delayed
-```
+- Visit: http://localhost:3000/sidekiq
+- Login with credentials in `config/credentials.yml.enc`
 
 ---
 
-Everything is production-ready and follows Rails best practices!
+## 🧪 Testing
 
+- Run the full test suite: `bundle exec rspec`
+
+---
+
+## 📂 Key Files
+
+| File Name | Purpose|
+|--|--|
+| `config/database.yml` | Neon DB config |
+| `config/credentials.yml.enc` | Rails encrypted credentials |
+| `app/mailers/user_mailer.rb` | Email logic |
+| `app/workers/*` | Sidekiq workers |
+| `test/factories/users.rb` | Factories with Faker |
+| `test/mailers/previews/user_mailer_preview.rb` | Email previews |
+
+---
+
+## 🛑 Troubleshooting
+
+**Database (Neon/Postgres)**
+
+- Verify `config/database.yml` has `sslmode=require`
+- Add DB creds via `rails credentials:edit`
+- For Docker, check `db` container health (`docker ps`)
+
+**Redis / Sidekiq**
+
+- Ensure Redis is running (`docker-compose ps redis`)
+- Confirm `REDIS_URL` in credentials
+
+**Sidekiq Web UI**
+
+- Check `sidekiq:web_user` / `sidekiq:web_password` in credentials
+- Restart Rails after updates
+
+**Mailer (development)**
+
+- Add Gmail/SMTP creds to credentials
+- If blocked: enable App Passwords or use Mailcatcher  
+  
+  ```bash
+  gem install mailcatcher
+  mailcatcher
+  open http://127.0.0.1:1080
+  ```
+
+**RSpec DB Errors**
+
+- Run `bin/rails db:test:prepare`
+- Ensure Postgres is running (or Docker db healthy)
+
+**Credentials Editing**
+
+- Set editor: `EDITOR="code --wait" bin/rails credentials:edit`
+- Or fallback: `EDITOR="nano" bin/rails credentials:edit`
+
+---
+
+## ✅ End Result
+
+- Secure Neon database connection
+- Professional email workflows
+- Responsive HTML templates
+- Background jobs with Sidekiq
+- CI pipeline with linting and security checks
+- CSV import system for blacklists
+
+Everything is production-ready and aligned with Rails best practices.
+
+---
+
+## 🛣 Project Roadmap
+
+- TBD
+
+---
+
+## 📄 License
+
+This project is for internal purposes only. The original website design and content belong to Engineer My Career.

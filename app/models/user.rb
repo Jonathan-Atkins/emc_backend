@@ -38,6 +38,6 @@ class User < ApplicationRecord
   private
 
   def enqueue_welcome_email                 # callback target
-    WelcomeEmailWorker.perform_async(id)  # push job into Redis for Sidekiq
+    EmailWorker.perform_async(id)  # push job into Redis for Sidekiq
   end
 end

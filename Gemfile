@@ -19,6 +19,8 @@ gem "sidekiq"          # background job processor
 gem "sidekiq-cron"     # cron-style scheduling on Redis
 gem "redis", "~> 5.0"  # Redis client used by Sidekiq
 
+gem 'csv'
+
 group :development, :test do
   gem "brakeman", "~> 7.1"
   gem "capybara"
