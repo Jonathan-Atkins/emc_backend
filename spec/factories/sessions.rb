@@ -1,7 +1,9 @@
+# spec/factories/sessions.rb
 FactoryBot.define do
   factory :session do
-    session_token { "MyText" }
-    user_id { "MyText" }
-    expires { "2025-09-13 19:17:13" }
+    id { SecureRandom.uuid }
+    association :user
+    session_token { SecureRandom.hex(16) }
+    expires { 2.hours.from_now }
   end
 end

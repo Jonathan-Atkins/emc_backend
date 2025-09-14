@@ -1,12 +1,14 @@
+# spec/factories/job_dispositions.rb
 FactoryBot.define do
   factory :job_disposition do
-    user_id { "MyText" }
-    job_title { "MyText" }
-    company { "MyText" }
-    status { "MyText" }
-    updated_at { "2025-09-13 19:17:06" }
-    created_at { "2025-09-13 19:17:06" }
-    job_id { "MyText" }
-    is_favorited { false }
+    id { SecureRandom.uuid }
+    association :user
+    job_title { Faker::Job.title }
+    company { Faker::Company.name }
+    status { %w[applied interviewing rejected hired].sample }
+    job_id { SecureRandom.uuid }
+    is_favorited { [ true, false ].sample }
+    created_at { Time.current }
+    updated_at { Time.current }
   end
 end

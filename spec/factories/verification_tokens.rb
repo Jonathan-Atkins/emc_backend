@@ -1,7 +1,8 @@
+# spec/factories/verification_tokens.rb
 FactoryBot.define do
   factory :verification_token do
-    identifier { "MyText" }
-    token { "MyText" }
-    expires { "2025-09-13 19:17:16" }
+    identifier { Faker::Internet.email }
+    token { SecureRandom.hex(16) }
+    expires { 1.day.from_now }
   end
 end

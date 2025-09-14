@@ -1,9 +1,11 @@
+# spec/factories/resume_dispositions.rb
 FactoryBot.define do
   factory :resume_disposition do
-    user_id { "MyText" }
-    title { "MyText" }
-    status { "MyText" }
-    created_at { "2025-09-13 19:17:09" }
-    updated_at { "2025-09-13 19:17:09" }
+    id { SecureRandom.uuid }
+    association :user
+    title { "Resume - #{Faker::Job.field}" }
+    status { %w[draft submitted reviewed].sample }
+    created_at { Time.current }
+    updated_at { Time.current }
   end
 end

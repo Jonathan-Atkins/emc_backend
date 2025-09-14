@@ -95,4 +95,22 @@ Rails.application.configure do
   # ]
   # Skip DNS rebinding protection for the default health check endpoint.
   # config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
+  #
+
+
+  # This config lets Rails send production emails through SendGrid, a dedicated email delivery
+  # service. Unlike Gmail, SendGrid requires the username "apikey" and your API key (not a password)
+  # for authentication. By storing the API key in Rails.application.credentials, you keep
+  # sensitive credentials safe.
+  config.action_mailer.default_url_options = { host: "engineermycareer.com" }     # sets the base URL used in email links (production domain)
+  config.action_mailer.delivery_method = :smtp                          # tells Rails to deliver mail via SMTP
+  config.action_mailer.smtp_settings = {                                # defines the SMTP server and login details
+    address: "smtp.sendgrid.net",                                  # SendGrid’s SMTP server address
+    port: 587,                                                     # STARTTLS port for SendGrid
+    domain: "yourapi.com",                                         # your app’s domain for the HELO command
+    user_name: "apikey",                                           # required literal string "apikey" for SendGrid auth
+    password: Rails.application.credentials.dig(:sendgrid, :api_key),  # your SendGrid API key, stored securely in Rails credentials
+    authentication: "plain",                                       # type of authentication (plain text login for SMTP)
+    enable_starttls_auto: true                                     # automatically upgrade the connection to TLS encryption
+  }
 end
