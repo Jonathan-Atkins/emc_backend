@@ -137,6 +137,7 @@
 ## 🎯 End Result
 
 A fully functional Rails API with:
+
 - ✅ Secure Neon database connection
 - ✅ Professional email system
 - ✅ Beautiful, responsive email templates
@@ -145,4 +146,112 @@ A fully functional Rails API with:
 - ✅ Background job processing
 - ✅ Complete testing infrastructure
 
+---
+
+## ✅ Specs & Models
+
+- Fixed failing RSpec matchers (indexes, with_name, db_column types).
+- Cleaned up `user_spec.rb` (fixed missing braces in `have_many` lines).
+- Cleaned up `account_spec.rb` index tests.
+- Added/adjusted `User` model associations (`has_many ... foreign_key 'user_id'`).
+- Discussed factories with Faker for all models.
+- Created seeds for `User` and `Order`.
+
+
+## ✅ CI / Linting / Security
+
+- RuboCop failures → explained exit code `2`, showed auto-correct options (`-A` vs `-a`).
+- Updated GitHub Actions workflow:
+  - **Brakeman** (security scan).
+  - **RuboCop** (lint).
+  - **RSpec** (with Postgres service + db:prepare).
+- Explained how to update Brakeman (to latest version 7.1.0).
+
+## ✅ Background Jobs (Sidekiq)
+
+- Installed and configured **Sidekiq** with Redis via Rails credentials.
+- Set `config.active_job.queue_adapter = :sidekiq`.
+- Added `config/initializers/sidekiq.rb`.
+- Built **WelcomeEmailWorker** and **WelcomeEmailJob**.
+- Hooked into `User` model with `after_commit on: :create` to enqueue welcome email.
+- Added optional `welcome_emailed_at` column for idempotency.
+- Discussed Sidekiq queue config (`config/sidekiq.yml` with concurrency/queues).
+- Covered retries, dead jobs, and monitoring.
+
+## ✅ Sidekiq Web UI
+
+- Mounted `Sidekiq::Web` in `routes.rb`.
+- Added Basic Auth using Rails credentials (`sidekiq:web_user`, `sidekiq:web_password`).
+- Solved **CSRF/session issue** in API-only mode:
+  - **Best practice** → mount Sidekiq Web with its own cookie session (Option A).
+- Confirmed login prompt in browser comes from those credentials.
+
+### Accessing the UI
+
+- Start Sidekiq in one terminal:
+  
+  ```bash
+  bundle exec sidekiq -C config/sidekiq.yml
+  ```
+  
+- Start Rails server in another terminal:
+  
+  ```bash
+  bin/rails server
+  ```
+
+- Visit [http://localhost:3000/sidekiq](http://localhost:3000/sidekiq) in your browser.
+- Log in using credentials stored in `config/credentials.yml.enc` under `sidekiq:web_user` and `sidekiq:web_password`.
+
+## ✅ Testing Jobs
+
+- Clarified `sidekiq-testing` gem is deprecated.
+- Recommended `rspec-sidekiq` + built-in `Sidekiq::Testing`.
+- Example specs: `expect { create(:user) }.to change(WelcomeEmailWorker.jobs, :size).by(1)`.
+- Mentioned ActiveJob testing if using `perform_later`.
+
+## 🚀 How to Create a Job
+
+### Example Worker
+
+```ruby
+# app/workers/welcome_email_worker.rb
+class WelcomeEmailWorker
+  include Sidekiq::Worker
+  sidekiq_options queue: :default, retry: 5
+
+  def perform(user_id)
+    user = User.find_by(id: user_id)
+    return unless user&.email.present?
+
+    UserMailer.welcome_email(user).deliver_now
+  end
+end
+```
+
+### Trigger Job on User Creation
+
+```ruby
+# app/models/user.rb
+class User < ApplicationRecord
+  after_commit :enqueue_welcome_email, on: :create
+
+  private
+
+  def enqueue_welcome_email
+    WelcomeEmailWorker.perform_async(id)
+  end
+end
+```
+
+### Enqueue Manually
+
+```ruby
+WelcomeEmailWorker.perform_async(user.id)
+WelcomeEmailWorker.perform_in(10.minutes, user.id) # delayed
+```
+
+---
+
 Everything is production-ready and follows Rails best practices!
+
