@@ -1,0 +1,43 @@
+ORDER CONFIRMATION
+==================
+
+Order #<%= @order.id %>
+
+Thank you for your order, <%= @user.preferred_name || @user.first_name %>!
+
+We've received your order and it's being processed. You'll receive a shipping notification once your items are on their way.
+
+ORDER DETAILS
+-------------
+Order Date: <%= @order.created_at.strftime("%B %d, %Y") %>
+Payment Method: •••• 4242
+Delivery Method: Standard Shipping (5-7 days)
+Shipping Address: 123 Main St, City, ST 12345
+
+ORDER ITEMS
+-----------
+1. Premium Package
+   Quantity: 1 • SKU: PKG-001
+   Price: $99.00
+
+2. Additional Services  
+   Quantity: 1 • SKU: SRV-002
+   Price: $49.00
+
+ORDER SUMMARY
+-------------
+Subtotal: $148.00
+Shipping: $10.00
+Tax: $12.64
+-------------------
+TOTAL: $<%= @order.total || "170.64" %>
+
+Track your order: https://etest.com/orders/<%= @order.id %>
+
+NEED HELP?
+----------
+Email: support@etest.com
+Phone: 1-800-123-4567
+Hours: Mon-Fri 9AM-5PM EST
+
+© <%= Date.current.year %> ETest. All rights reserved.

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_09_14_161453) do
+ActiveRecord::Schema[7.2].define(version: 2025_09_15_230135) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -56,6 +56,16 @@ ActiveRecord::Schema[7.2].define(version: 2025_09_14_161453) do
     t.text "url_key"
     t.text "content"
     t.datetime "date_posted"
+  end
+
+  create_table "freebie_people", force: :cascade do |t|
+    t.string "first_name"
+    t.string "last_name"
+    t.string "phone_number"
+    t.string "email", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index "lower((email)::text)", name: "index_freebie_people_on_lower_email", unique: true
   end
 
   create_table "imported_jobs", id: :serial, force: :cascade do |t|
