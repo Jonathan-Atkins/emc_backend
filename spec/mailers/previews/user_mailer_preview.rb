@@ -10,6 +10,28 @@ class UserMailerPreview < ActionMailer::Preview
     UserMailer.password_reset(user)
   end
 
+  def weekly_digest
+    user = FactoryBot.build(:user)
+    UserMailer.weekly_digest(user)
+  end
+  
+  # def order_confirmation
+  #   user = FactoryBot.build(:user)
+  #   order = OpenStruct.new(
+  #     id: 1001,
+  #     user: user,
+  #     total: 170.64,
+  #     created_at: Time.current,
+  #     status: 'confirmed'
+  #   )
+  #   UserMailer.order_confirmation(order)
+  # end
+  
+  def customer_updates
+    user = FactoryBot.build(:user)
+    UserMailer.customer_updates(user)
+  end
+
   # def account_verification
   #   user = FactoryBot.build(:user, :with_verification_token, :not_onboarded)
   #   UserMailer.account_verification(user)

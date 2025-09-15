@@ -37,3 +37,4 @@
 /config/application.yml
 #Ignore DS.store
 .DS_Store
+znotes/*

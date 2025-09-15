@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation</title>
+  <style>
+    body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; background-color: #f5f5f5; }
+    .container { max-width: 600px; margin: 0 auto; background-color: #ffffff; }
+    .header { background: linear-gradient(135deg, #10b981 0%, #059669 100%); padding: 40px 30px; text-align: center; }
+    .header h1 { margin: 0; color: #ffffff; font-size: 28px; font-weight: 600; }
+    .order-number { display: inline-block; background-color: rgba(255,255,255,0.2); color: #ffffff; padding: 8px 16px; border-radius: 6px; font-size: 16px; margin-top: 10px; }
+    .content { padding: 40px 30px; }
+    .success-banner { background-color: #f0fdf4; border: 1px solid #86efac; border-radius: 8px; padding: 15px; margin-bottom: 30px; text-align: center; }
+    .success-banner p { margin: 0; color: #166534; font-size: 16px; font-weight: 600; }
+    .order-details { background-color: #f9fafb; border-radius: 8px; padding: 20px; margin: 20px 0; }
+    .detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #e5e7eb; }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-label { color: #6b7280; font-size: 14px; }
+    .detail-value { color: #1f2937; font-size: 14px; font-weight: 600; }
+    .items-section { margin: 30px 0; }
+    .item-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 15px; margin-bottom: 15px; display: flex; align-items: center; }
+    .item-image { width: 80px; height: 80px; background: linear-gradient(135deg, #e5e7eb 0%, #d1d5db 100%); border-radius: 6px; margin-right: 15px; }
+    .item-details { flex: 1; }
+    .item-name { color: #1f2937; font-size: 16px; font-weight: 600; margin-bottom: 5px; }
+    .item-meta { color: #6b7280; font-size: 14px; }
+    .item-price { color: #1f2937; font-size: 16px; font-weight: 700; }
+    .total-section { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 8px; padding: 20px; margin: 30px 0; }
+    .total-row { display: flex; justify-content: space-between; margin: 8px 0; }
+    .total-label { color: #78350f; font-size: 16px; }
+    .total-value { color: #78350f; font-size: 16px; font-weight: 600; }
+    .total-final { border-top: 2px solid #f59e0b; padding-top: 10px; margin-top: 10px; }
+    .total-final .total-value { font-size: 24px; font-weight: 700; }
+    .tracking-button { display: inline-block; padding: 14px 32px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: 600; font-size: 16px; }
+    .footer { padding: 30px; background-color: #f9fafb; border-top: 1px solid #e5e7eb; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>✅ Order Confirmed!</h1>
+      <div class="order-number">Order #<%= @order.id %></div>
+    </div>
+    
+    <div class="content">
+      <div class="success-banner">
+        <p>🎉 Thank you for your order, <%= @user.preferred_name || @user.first_name %>!</p>
+      </div>
+      
+      <p style="color: #4b5563; font-size: 16px; line-height: 1.6;">
+        We've received your order and it's being processed. You'll receive a shipping notification once your items are on their way.
+      </p>
+      
+      <div class="order-details">
+        <div class="detail-row">
+          <span class="detail-label">Order Date</span>
+          <span class="detail-value"><%= @order.created_at.strftime("%B %d, %Y") %></span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Payment Method</span>
+          <span class="detail-value">•••• 4242</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Delivery Method</span>
+          <span class="detail-value">Standard Shipping (5-7 days)</span>
+        </div>
+        <div class="detail-row">
+          <span class="detail-label">Shipping Address</span>
+          <span class="detail-value">123 Main St, City, ST 12345</span>
+        </div>
+      </div>
+      
+      <div class="items-section">
+        <h2 style="color: #1f2937; font-size: 20px; margin-bottom: 20px;">Order Items</h2>
+        
+        <div class="item-card">
+          <div class="item-image"></div>
+          <div class="item-details">
+            <div class="item-name">Premium Package</div>
+            <div class="item-meta">Quantity: 1 • SKU: PKG-001</div>
+          </div>
+          <div class="item-price">$99.00</div>
+        </div>
+        
+        <div class="item-card">
+          <div class="item-image"></div>
+          <div class="item-details">
+            <div class="item-name">Additional Services</div>
+            <div class="item-meta">Quantity: 1 • SKU: SRV-002</div>
+          </div>
+          <div class="item-price">$49.00</div>
+        </div>
+      </div>
+      
+      <div class="total-section">
+        <div class="total-row">
+          <span class="total-label">Subtotal</span>
+          <span class="total-value">$148.00</span>
+        </div>
+        <div class="total-row">
+          <span class="total-label">Shipping</span>
+          <span class="total-value">$10.00</span>
+        </div>
+        <div class="total-row">
+          <span class="total-label">Tax</span>
+          <span class="total-value">$12.64</span>
+        </div>
+        <div class="total-row total-final">
+          <span class="total-label">Total</span>
+          <span class="total-value">$<%= @order.total || "170.64" %></span>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin: 30px 0;">
+        <a href="https://etest.com/orders/<%= @order.id %>" class="tracking-button">Track Your Order</a>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <h3 style="color: #1f2937; font-size: 16px; margin-bottom: 15px;">Need Help?</h3>
+      <p style="color: #6b7280; font-size: 14px; margin: 5px 0;">
+        Email: support@etest.com<br>
+        Phone: 1-800-123-4567<br>
+        Hours: Mon-Fri 9AM-5PM EST
+      </p>
+      <p style="font-size: 12px; color: #9ca3af; margin-top: 20px;">
+        © <%= Date.current.year %> ETest. All rights reserved.
+      </p>
+    </div>
+  </div>
+</body>
+</html>

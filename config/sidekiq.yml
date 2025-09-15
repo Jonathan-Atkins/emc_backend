@@ -1,37 +1,27 @@
-:concurrency: 5 # number of worker threads
-:queues:
-  - default
-:cron:
-  nightly_cleanup:
-    cron: '0 3 * * *' # every day at 03:00
-    class: 'NightlyCleanupWorker' # worker to run
-  clickbot_nightly:
-    cron: "0 0 * * *"          # midnight
-    class: "ClickbotWorker"
+# Global defaults
+:concurrency: 5 # number of threads to process jobs
+:max_retries: 3 # retry a failed job up to 3 times
 
-
-
-# config/sidekiq.yml
-:concurrency: 5
-:max_retries: 3
+# Queue priorities (top → higher priority)
 :queues:
   - critical
   - default
   - low
   - mailers
 
+# Environment overrides
 development:
-  :concurrency: 2
+  :concurrency: 2 # fewer workers in dev
 
 production:
-  :concurrency: 10
+  :concurrency: 10 # scale concurrency up in prod
 
-# Job specific settings
-:retry_options:
-  max_retries: 5
-  retry_in: 
-    - 5    # seconds
-    - 30   # seconds
-    - 120  # seconds
-    - 600  # seconds
-    - 3600 # seconds
+# Scheduled (cron) jobs
+:cron:
+  nightly_cleanup:
+    cron: '0 3 * * *' # every day at 03:00
+    class: 'NightlyCleanupWorker' # cleanup job
+
+clickbot_nightly:
+  cron: '0 0 * * 0' # midnight on Sundays - adjust the last number (0 = Sunday, 1 = Monday, …, 6 = Saturday)
+  class: 'ClickbotWorker' # runs clickbot automation

@@ -1,4 +1,5 @@
 class ApplicationMailer < ActionMailer::Base
-  default from: "jc@engineermycareer.com"
+  default from: "hello@engineermycareer.com"
   layout "mailer"
+  helper MailerHelper 
 end

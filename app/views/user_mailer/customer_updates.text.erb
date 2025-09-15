@@ -1,0 +1,64 @@
+<!-- app/views/user_mailer/customer_updates.text.erb -->
+YOUR WEEKLY UPDATES
+===================
+Week of <%= Date.current.beginning_of_week.strftime("%B %d, %Y") %>
+
+Hi <%= @user.preferred_name || @user.first_name %>,
+
+Here are your personalized updates for this week:
+
+NEW ITEMS FOR YOU
+-----------------
+Based on your preferences, we've found 3 new matches:
+
+1. Senior Software Engineer
+   Tech Corp • San Francisco, CA
+   Status: New Today
+   View: https://etest.com/opportunities/1
+
+2. Product Manager
+   StartupXYZ • Remote
+   Status: Posted 2 days ago
+   View: https://etest.com/opportunities/2
+
+3. UX Designer
+   Design Studio • New York, NY
+   Status: Posted 3 days ago
+   View: https://etest.com/opportunities/3
+
+YOUR WEEKLY METRICS
+-------------------
+- Profile Views: 156
+- Application Views: 42
+- Messages Received: 8
+- Success Rate: +15% ↑
+
+ACTION ITEMS
+------------
+□ Complete your profile assessment (80% done)
+□ Review 3 pending opportunities
+□ Update your availability for next week
+
+PRO TIP OF THE WEEK
+-------------------
+Profiles with completed skill assessments receive 3x more views. 
+Take 5 minutes to complete yours today!
+
+READY TO TAKE THE NEXT STEP?
+-----------------------------
+Check out our premium features and boost your success rate!
+Explore Premium: https://etest.com/premium
+
+QUICK LINKS
+-----------
+- Dashboard: https://etest.com/dashboard
+- Settings: https://etest.com/settings
+- Help Center: https://etest.com/help
+
+---
+
+You're receiving this weekly update as a valued customer.
+Update preferences: https://etest.com/preferences
+Unsubscribe: https://etest.com/unsubscribe
+
+© <%= Date.current.year %> ETest. All rights reserved.

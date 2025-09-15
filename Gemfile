@@ -15,11 +15,16 @@ gem "rack-cors"
 gem "bootsnap", require: false
 
 # Email Gems:
+gem "csv"
+gem 'premailer-rails'
+gem "sassc"   
 gem "sidekiq"          # background job processor
 gem "sidekiq-cron"     # cron-style scheduling on Redis
 gem "redis", "~> 5.0"  # Redis client used by Sidekiq
 
-gem "csv"
+group :test do
+  gem "rspec-sidekiq"
+end
 
 group :development, :test do
   gem "brakeman", "~> 7.1"
