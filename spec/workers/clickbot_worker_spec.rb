@@ -24,7 +24,7 @@ RSpec.describe ClickbotWorker, type: :worker do
     it "runs the full pipeline in order" do
       worker        = described_class.new
       csv_path      = "/tmp/job_ids.csv"
-      processed     = [{ job_id: "J1", company: "Acme", position: "Dev", location: "Remote", date_applied: nil, status: "pending", url: nil, salary: nil, metadata: {} }]
+      processed     = [ { job_id: "J1", company: "Acme", position: "Dev", location: "Remote", date_applied: nil, status: "pending", url: nil, salary: nil, metadata: {} } ]
       local_result  = { success: 1, updated: 0, errors: [] }
       neon_result   = { success: 1 }
 
@@ -71,8 +71,8 @@ RSpec.describe ClickbotWorker, type: :worker do
         csv_path = File.join(dir, "job_ids.csv")
         CSV.open(csv_path, "w") do |csv|
           csv << %w[job_id company position location date_applied status url salary]
-          csv << ["1", "Blocked Co", "Eng",  "SF",     "2024-01-01", "APPLIED", "http://x", "$120k"]
-          csv << ["2", "Good Co",    "Dev",  "Remote", "bad-date",   "",        "http://y", "85,000"]
+          csv << [ "1", "Blocked Co", "Eng",  "SF",     "2024-01-01", "APPLIED", "http://x", "$120k" ]
+          csv << [ "2", "Good Co",    "Dev",  "Remote", "bad-date",   "",        "http://y", "85,000" ]
         end
 
         allow(Blacklist).to receive(:exists?).with(name: "Blocked Co").and_return(true)

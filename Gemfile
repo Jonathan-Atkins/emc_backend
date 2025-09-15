@@ -16,8 +16,8 @@ gem "bootsnap", require: false
 
 # Email Gems:
 gem "csv"
-gem 'premailer-rails'
-gem "sassc"   
+gem "premailer-rails"
+gem "sassc"
 gem "sidekiq"          # background job processor
 gem "sidekiq-cron"     # cron-style scheduling on Redis
 gem "redis", "~> 5.0"  # Redis client used by Sidekiq

@@ -14,7 +14,7 @@ class UserMailerPreview < ActionMailer::Preview
     user = FactoryBot.build(:user)
     UserMailer.weekly_digest(user)
   end
-  
+
   # def order_confirmation
   #   user = FactoryBot.build(:user)
   #   order = OpenStruct.new(
@@ -26,7 +26,7 @@ class UserMailerPreview < ActionMailer::Preview
   #   )
   #   UserMailer.order_confirmation(order)
   # end
-  
+
   def customer_updates
     user = FactoryBot.build(:user)
     UserMailer.customer_updates(user)
