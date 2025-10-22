@@ -3,7 +3,7 @@ git_source(:github) { |repo| "https://github.com/\#{repo}.git" }
 
 ruby "3.3.4"
 
-gem "rails", "~> 7.2.1"
+gem "rails", "~> 8.1.0"
 gem "pg", "~> 1.1"
 gem "puma", ">= 5.0"
 gem "jbuilder"
